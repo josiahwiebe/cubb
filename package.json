@@ -1,0 +1,40 @@
+{
+  "name": "cubb",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "cubb": "./src/cli.ts"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/worker.ts --bundle --format=esm --platform=browser --minify --outfile=dist/worker.js && bun build src/cli.ts --target=bun --minify --outfile=dist/cubb && chmod +x dist/cubb",
+    "cubb": "bun src/cli.ts",
+    "typecheck": "bun scripts/check-boundaries.ts && effect-tsgo tsc --noEmit",
+    "test": "bun run build && vitest run",
+    "check": "bun run typecheck && bun run test && bun scripts/check-stack.ts",
+    "infra:plan": "bun run build && varlock run -- alchemy plan",
+    "infra:deploy": "bun run build && varlock run -- alchemy deploy"
+  },
+  "dependencies": {
+    "@cfworker/json-schema": "4.1.8",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "effect": "4.2.1",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@cloudflare/workers-types": "5.20261214.1",
+    "@effect/platform-bun": "4.2.1",
+    "@effect/platform-node": "4.2.1",
+    "@effect/tsgo": "0.78.0",
+    "@types/bun": "1.4.5",
+    "alchemy": "2.0.0-beta.88",
+    "esbuild": "0.28.2",
+    "miniflare": "4.20260730.0",
+    "oxfmt": "0.83.0",
+    "typescript": "7.0.2",
+    "varlock": "1.26.0",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "bun@1.3.14"
+}
